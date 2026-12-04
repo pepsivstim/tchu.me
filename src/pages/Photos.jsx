@@ -44,7 +44,7 @@ const ImageWithLoader = ({ photo, onClick, canLoad = true }) => {
     return (
         <div
             ref={imgRef}
-            className={`relative break-inside-avoid mb-4 md:mb-8 w-full group cursor-pointer overflow-hidden rounded-sm bg-gray-100 ${isLoaded ? 'opacity-100' : 'opacity-0'
+            className={`relative mb-4 md:mb-8 w-full group cursor-pointer overflow-hidden rounded-sm bg-gray-100 ${isLoaded ? 'opacity-100' : 'opacity-0'
                 } transition-[transform,opacity,box-shadow] duration-300 ease-out hover:scale-[1.05] hover:z-10 hover:shadow-xl transform-gpu backface-hidden`}
             onClick={(e) => {
                 if (window.innerWidth >= 768 && window.innerHeight >= 600) {
@@ -76,31 +76,41 @@ const ImageWithLoader = ({ photo, onClick, canLoad = true }) => {
 };
 
 
+const PREVIEW_HEIGHT = 500;
+
 const PhotoSection = ({ section, onPhotoClick, isSingleSection = false }) => {
     const [isExpanded, setIsExpanded] = useState(false);
-    const [isOverflowing, setIsOverflowing] = useState(false);
+    const [contentHeight, setContentHeight] = useState(null);
     const contentRef = useRef(null);
 
     useEffect(() => {
         if (!contentRef.current) return;
 
-        const checkOverflow = () => {
+        const measure = () => {
             if (contentRef.current) {
-                // Check if scrollHeight exceeds our max height threshold (500px)
-                setIsOverflowing(contentRef.current.scrollHeight > 500);
+                setContentHeight(contentRef.current.scrollHeight);
             }
         };
 
-        const observer = new ResizeObserver(checkOverflow);
+        const observer = new ResizeObserver(measure);
         observer.observe(contentRef.current);
 
-        // Initial check
-        checkOverflow();
+        measure();
 
         return () => observer.disconnect();
-    }, [section.images]); // Re-run if images change (unlikely/static)
+    }, [section.images]);
 
+    const isOverflowing = contentHeight !== null && contentHeight > PREVIEW_HEIGHT;
     const shouldShowPreview = isOverflowing && !isExpanded && !isSingleSection;
+
+    const clipStyle = shouldShowPreview
+        ? { maxHeight: `${PREVIEW_HEIGHT}px`, overflow: 'hidden' }
+        : undefined;
+
+    // Split images into two columns row-by-row (alternating left/right)
+    // so image 0 → left, 1 → right, 2 → left, 3 → right, etc.
+    const leftCol = section.images.filter((_, i) => i % 2 === 0);
+    const rightCol = section.images.filter((_, i) => i % 2 === 1);
 
     return (
         <div className="space-y-6">
@@ -111,23 +121,51 @@ const PhotoSection = ({ section, onPhotoClick, isSingleSection = false }) => {
                 )}
             </div>
 
-            <div
-                ref={contentRef}
-                className={`relative ${shouldShowPreview ? 'max-h-[500px] overflow-hidden' : ''}`}
-            >
-                {/* Unified CSS Columns View */}
-                <div className="columns-1 md:columns-2 gap-4 md:gap-8">
-                    {section.images.map((photo, index) => (
-                        <ImageWithLoader
-                            key={photo.name}
-                            photo={photo}
-                            onClick={() => onPhotoClick(photo)}
-                            canLoad={isExpanded || isSingleSection || index < 6}
-                        />
-                    ))}
+            <div className="relative">
+                <div style={clipStyle}>
+                    <div ref={contentRef} className="flex flex-col md:flex-row gap-4 md:gap-8">
+                        {/* Single column on mobile, two independent columns on md+ */}
+                        <div className="hidden md:flex flex-col flex-1 min-w-0">
+                            {leftCol.map((photo) => {
+                                const origIndex = section.images.indexOf(photo);
+                                return (
+                                    <ImageWithLoader
+                                        key={photo.name}
+                                        photo={photo}
+                                        onClick={() => onPhotoClick(photo)}
+                                        canLoad={isExpanded || isSingleSection || origIndex < 6}
+                                    />
+                                );
+                            })}
+                        </div>
+                        <div className="hidden md:flex flex-col flex-1 min-w-0">
+                            {rightCol.map((photo) => {
+                                const origIndex = section.images.indexOf(photo);
+                                return (
+                                    <ImageWithLoader
+                                        key={photo.name}
+                                        photo={photo}
+                                        onClick={() => onPhotoClick(photo)}
+                                        canLoad={isExpanded || isSingleSection || origIndex < 6}
+                                    />
+                                );
+                            })}
+                        </div>
+                        {/* Mobile: single column, natural order */}
+                        <div className="flex flex-col md:hidden">
+                            {section.images.map((photo, index) => (
+                                <ImageWithLoader
+                                    key={photo.name}
+                                    photo={photo}
+                                    onClick={() => onPhotoClick(photo)}
+                                    canLoad={isExpanded || isSingleSection || index < 6}
+                                />
+                            ))}
+                        </div>
+                    </div>
                 </div>
 
-                {/* Gradient Overlay & Expand Button - Only show if overflowing and collapsed */}
+                {/* Gradient Overlay & Expand Button */}
                 {shouldShowPreview && (
                     <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-paper-base to-transparent flex items-end justify-center pb-0 z-10">
                         <button
