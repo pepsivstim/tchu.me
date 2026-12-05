@@ -1,7 +1,7 @@
 ---
 title: "Google Earth catharsis"
 date: "2026-12-03"
-excerpt: "ode to the most impressive city ever built"
+excerpt: "ode to Tokyo"
 image: "tokyo-view.jpg"
 ---
 This time it was a video of Ilia Malinin skating at the 2026 NHK Trophy. I asked Gemini where the competition was held. The Keio Arena Tokyo is in Chofu, an independent city in the Western Tama region of Tokyo Prefecture. 
@@ -30,6 +30,6 @@ Part of me thinks it's silly to fawn over what is just another city. There isn't
 
 It doesn't have the history of Vienna, the nature of Seattle, or even the largest city title anymore (Jakarta). Not to mention there are many other cities in Japan that, on a random street corner, could easily be mistaken for it.
 
-But Tokyo is just Tokyo. A city of nearly 40 million built with chaotic coherence. So organic from above as if nature grew those boulevards and sprouted those buildings. But so organized and human on the ground as if the city planners knew you were coming to have a look. 
+But Tokyo is just Tokyo. A city of nearly 40 million built with chaotic coherence. So organic from above as if nature grew those boulevards and sprouted those buildings. But so organized and clean on the street as if the city planners and architects knew you were coming to have a look. 
 
 I close the tab. Screw the 14 hour flight. An internet connection and something important to be distracted from is all I need.
