@@ -6,7 +6,7 @@ image: "tokyo-view.jpg"
 ---
 This time it was a video of Ilia Malinin skating at the 2026 NHK Trophy. I asked Gemini where the competition was held. The Keio Arena Tokyo is in Chofu, an independent city in the Western Tama region of Tokyo Prefecture. 
 
-I found the stadium nestled in a sea of low rise houses. I spotted a tall office building with a convenience store on the first floor in a city close by. To think people work in this building, who may never have a reason to go to central Tokyo except for an occasional concert. I zoomed out and panned low to bring the horizon and the distant skyline of Shinjuku into view. 
+The stadium was nestled in a sea of low rise houses. I spotted a tall office building in a city close by with a convenience store on the first floor. To think people work in this building, who may never have a reason to go to central Tokyo except for an occasional concert. I zoomed out and panned low to bring the horizon and the distant skyline of Shinjuku into view. 
 
 These Google Earth visits have become a recurring source of awe. I don't appreciate losing an hour of my day to wandering the earth, looking in wonder and a bit of FOMO at the towns, cities, and villages I'll never visit. Whether it's a lakeside village in Cumbria, one of hundreds of small industrial towns in Upstate New York, or a city of millions on the Nile river delta. Those and millions of other settlements I'll never know, filled with billions of strangers whose lives revolve around a few of its buildings and a handful of their residents.
 
